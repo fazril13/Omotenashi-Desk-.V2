@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #161210;
+  --color-surface: #211B17;
+  --color-surface-elevated: #2A221D;
+  --color-hairline: #3C3128;
+  --color-ivory: #F3ECE1;
+  --color-stone: #B8AB9B;
+  --color-brass: #C89E5C;
+  --color-brass-hover: #D8B070;
+  --color-pine: #3F5753;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #161210;
+    color: #F3ECE1;
+    font-family: var(--font-sans);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #C89E5C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes vnToastFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[vnToastFade_2\.8s_ease-in-out_forwards\] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
